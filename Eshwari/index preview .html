@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eswari Multispeciality Dental Clinic | Aesthetic & Gentle Dental Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: { DEFAULT: '#FAF6F0', ivory: '#F2EAE0', white: '#FFFDF9' },
+                        gold: { DEFAULT: '#9C7328', light: '#B58932', dark: '#7E5B1C', champagne: '#E6D5B8', tint: '#F5ECDC' },
+                        espresso: { DEFAULT: '#241E18', deep: '#1E1914', taupe: '#5C5248' }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 35px -10px rgba(36, 30, 24, 0.07)',
+                        'gold-glow': '0 10px 30px -8px rgba(156, 115, 40, 0.25)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #FAF6F0; color: #241E18; font-family: 'Plus Jakarta Sans', sans-serif; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; }
+        input, textarea, select { -webkit-user-select: text; -moz-user-select: text; -ms-user-select: text; user-select: text; }
+        .preview-watermark { position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: 0.04; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='180' viewBox='0 0 260 180'%3E%3Ctext x='50%25' y='50%25' fill='%23241E18' font-family='Plus Jakarta Sans, sans-serif' font-weight='700' font-size='20' letter-spacing='4' text-anchor='middle' dominant-baseline='middle' transform='rotate(-28 130 90)'%3EPREVIEW DEMO%3C/text%3E%3C/svg%3E"); background-repeat: repeat; }
+        .arch-frame { border-radius: 180px 180px 24px 24px; }
+        .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease-out, transform 0.7s ease-out; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        @keyframes gentleFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+        .animate-gentle-float { animation: gentleFloat 4.5s ease-in-out infinite; }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold/20 selection:text-espresso">
+    <div class="preview-watermark" aria-hidden="true"></div>
+    <div id="preview-toast" class="fixed top-5 right-5 z-[70] hidden items-center gap-2.5 rounded-xl bg-espresso-deep/95 text-cream border border-gold/50 px-4 py-3 text-xs sm:text-sm font-medium shadow-2xl backdrop-blur-md transition-all duration-300">
+        <i data-lucide="shield-alert" class="w-4 h-4 text-gold-light shrink-0"></i>
+        <span id="preview-toast-msg">Preview Mode: Inspect &amp; Copy disabled.</span>
+    </div>
+
+    <div class="bg-espresso-deep text-cream/95 text-[11px] sm:text-xs py-2.5 border-b border-gold/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-2 text-center md:text-left">
+            <div class="inline-flex items-center gap-2 font-semibold text-gold-champagne tracking-wide">
+                <span class="w-2 h-2 rounded-full bg-gold-light animate-pulse"></span>
+                <span>DESIGN PREVIEW MODE &bull; Live details, WhatsApp integration &amp; SEO unlock in final build</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-cream/80">
+                <span class="inline-flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5 text-gold-light"></i> Mon - Sat: XX:XX AM – XX:XX PM | Sun: XX</span>
+                <span class="hidden sm:inline text-gold/40">|</span>
+                <span class="inline-flex items-center gap-1.5"><i data-lucide="phone" class="w-3.5 h-3.5 text-gold-light"></i> +91 XXXXX XXXXX</span>
+            </div>
+        </div>
+    </div>
+
+    <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-gold-champagne/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#top" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-full border border-gold bg-cream-white flex items-center justify-center shadow-sm group-hover:bg-gold group-hover:text-cream-white transition-colors duration-300">
+                        <span class="font-serif text-lg font-bold tracking-tight text-gold group-hover:text-cream-white transition-colors">ED</span>
+                    </div>
+                    <div>
+                        <span class="block font-serif text-xl sm:text-2xl font-semibold text-espresso tracking-tight leading-none">Eswari Dental</span>
+                        <span class="block text-[10px] uppercase tracking-[0.2em] text-gold font-semibold mt-1">Multispeciality Dental Clinic • Aruppukottai</span>
+                    </div>
+                </a>
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#experience" class="text-sm font-medium text-espresso-taupe hover:text-gold transition-colors">Experience</a>
+                    <a href="#treatments" class="text-sm font-medium text-espresso-taupe hover:text-gold transition-colors">Treatments</a>
+                    <a href="#reviews" class="text-sm font-medium text-espresso-taupe hover:text-gold transition-colors">Reviews</a>
+                    <a href="#visit" class="text-sm font-medium text-espresso-taupe hover:text-gold transition-colors">Visit Us</a>
+                </nav>
+                <div class="hidden md:block">
+                    <a href="#visit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gold hover:bg-gold-dark text-cream-white text-sm font-semibold shadow-gold-glow transition-all duration-200 hover:-translate-y-0.5">Book Appointment</a>
+                </div>
+                <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation" class="md:hidden p-2.5 rounded-xl border border-gold-champagne text-espresso hover:bg-cream-ivory transition-colors">
+                    <i id="menu-icon-open" data-lucide="menu" class="w-5 h-5"></i>
+                    <i id="menu-icon-close" data-lucide="x" class="w-5 h-5 hidden"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-cream-white border-t border-gold-champagne/70 px-4 pt-3 pb-5 space-y-2 shadow-soft">
+            <a href="#experience" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-espresso hover:bg-cream-ivory hover:text-gold">Experience</a>
+            <a href="#treatments" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-espresso hover:bg-cream-ivory hover:text-gold">Treatments</a>
+            <a href="#reviews" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-espresso hover:bg-cream-ivory hover:text-gold">Reviews</a>
+            <a href="#visit" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-espresso hover:bg-cream-ivory hover:text-gold">Visit Us</a>
+            <div class="pt-2"><a href="#visit" class="mobile-link block w-full text-center px-5 py-3 rounded-full bg-gold hover:bg-gold-dark text-cream-white text-sm font-semibold shadow-gold-glow">Book Appointment</a></div>
+        </div>
+    </header>
+
+    <main id="top">
+        <section class="relative overflow-hidden pt-12 pb-16 lg:pt-20 lg:pb-24 bg-cream">
+            <div class="absolute top-0 right-0 -mr-28 -mt-28 w-96 h-96 rounded-full bg-gold/10 blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-0 left-0 -ml-24 -mb-24 w-80 h-80 rounded-full bg-gold-champagne/40 blur-3xl pointer-events-none"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                    <div class="lg:col-span-7 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold-champagne bg-cream-white text-gold text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] mb-6 shadow-sm">
+                            <span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Multispeciality Dental Care • Aruppukottai
+                        </div>
+                        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold text-espresso leading-[1.15] tracking-tight mb-6">
+                            Calm, Modern Dentistry <span class="italic text-gold">Crafted Around</span> Your Comfort
+                        </h1>
+                        <p class="text-base sm:text-lg text-espresso-taupe leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8">
+                            Step into Eswari Multispeciality Dental Clinic near New Bus Stand—designed for gentle, painless treatments and modern digital precision so every visit feels reassuring.
+                        </p>
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
+                            <a href="#visit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gold hover:bg-gold-dark text-cream-white font-semibold text-sm sm:text-base shadow-gold-glow transition-all duration-200 hover:-translate-y-0.5">
+                                <i data-lucide="calendar" class="w-4 h-4"></i> Book Your Visit
+                            </a>
+                            <button type="button" onclick="showPreviewToast('WhatsApp integration unlocks in final build (+91 XXXXX XXXXX).')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-cream-white hover:bg-cream-ivory text-espresso border border-gold-champagne font-semibold text-sm sm:text-base transition-all duration-200 hover:-translate-y-0.5">
+                                <i data-lucide="message-circle" class="w-4 h-4 text-gold"></i> WhatsApp Clinic
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-6 border-t border-gold-champagne/80 max-w-lg mx-auto lg:mx-0">
+                            <div class="flex flex-col sm:flex-row items-center gap-2 text-center sm:text-left">
+                                <div class="w-8 h-8 rounded-full bg-gold-tint text-gold flex items-center justify-center shrink-0"><i data-lucide="heart-handshake" class="w-4 h-4"></i></div>
+                                <span class="text-xs sm:text-sm font-medium text-espresso leading-tight">100% Painless Focus</span>
+                            </div>
+                            <div class="flex flex-col sm:flex-row items-center gap-2 text-center sm:text-left">
+                                <div class="w-8 h-8 rounded-full bg-gold-tint text-gold flex items-center justify-center shrink-0"><i data-lucide="shield-check" class="w-4 h-4"></i></div>
+                                <span class="text-xs sm:text-sm font-medium text-espresso leading-tight">Strict Sterilisation</span>
+                            </div>
+                            <div class="flex flex-col sm:flex-row items-center gap-2 text-center sm:text-left">
+                                <div class="w-8 h-8 rounded-full bg-gold-tint text-gold flex items-center justify-center shrink-0"><i data-lucide="sparkles" class="w-4 h-4"></i></div>
+                                <span class="text-xs sm:text-sm font-medium text-espresso leading-tight">Digital Precision</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative w-full max-w-sm sm:max-w-md">
+                            <div class="arch-frame p-2.5 border border-gold-champagne bg-cream-white shadow-soft">
+                                <div class="arch-frame relative overflow-hidden aspect-[4/5] bg-gradient-to-br from-cream-ivory via-gold-tint to-gold-champagne/60 flex items-center justify-center">
+                                    <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=85" alt="Eswari Multispeciality Dental Clinic" class="w-full h-full object-cover object-center" onerror="this.style.display='none'; document.getElementById('hero-img-fallback').classList.remove('hidden');" />
+                                    <div id="hero-img-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-8 text-center">
+                                        <div class="w-20 h-20 rounded-full border border-gold bg-cream-white/80 flex items-center justify-center mb-4 text-gold"><i data-lucide="sparkles" class="w-9 h-9"></i></div>
+                                        <p class="font-serif text-2xl text-espresso font-semibold">Eswari Dental</p>
+                                        <p class="text-xs uppercase tracking-[0.2em] text-gold mt-2">Warmth • Precision • Care</p>
+                                    </div>
+                                    <div class="absolute inset-0 bg-gradient-to-t from-espresso/30 via-transparent to-transparent pointer-events-none"></div>
+                                </div>
+                            </div>
+                            <div class="animate-gentle-float absolute -bottom-4 -left-2 sm:-left-6 bg-cream-white/95 backdrop-blur-md border border-gold-champagne rounded-2xl px-4 py-3.5 shadow-soft flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-gold text-cream-white flex items-center justify-center shrink-0"><i data-lucide="star" class="w-5 h-5 fill-current"></i></div>
+                                <div>
+                                    <p class="font-serif text-base font-bold text-espresso leading-none">5.0 ★</p>
+                                    <p class="text-xs text-espresso-taupe mt-1">377 Google Reviews</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience" class="py-16 lg:py-24 bg-cream-ivory/70 border-y border-gold-champagne/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">The Eswari Dental Experience</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso mt-2.5 mb-4">Dentistry Designed to Feel Calm</h2>
+                    <p class="text-espresso-taupe text-sm sm:text-base leading-relaxed">Every detail of our clinic—from the warm ambience to our gentle clinical approach—is crafted to make you feel at ease.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="reveal rounded-2xl bg-cream-white p-7 border border-gold-champagne/80 shadow-soft hover:border-gold transition-all duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-gold-tint text-gold flex items-center justify-center mb-5"><i data-lucide="armchair" class="w-6 h-6"></i></div>
+                        <h3 class="font-serif text-xl font-semibold text-espresso mb-2.5">Serene Aesthetic Ambience</h3>
+                        <p class="text-sm text-espresso-taupe leading-relaxed">A warm, comfortable interior thoughtfully designed to replace clinical stress with calm comfort.</p>
+                    </div>
+                    <div class="reveal rounded-2xl bg-cream-white p-7 border border-gold-champagne/80 shadow-soft hover:border-gold transition-all duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-gold-tint text-gold flex items-center justify-center mb-5"><i data-lucide="heart" class="w-6 h-6"></i></div>
+                        <h3 class="font-serif text-xl font-semibold text-espresso mb-2.5">Gentle & Unhurried Care</h3>
+                        <p class="text-sm text-espresso-taupe leading-relaxed">We listen patiently, explain every step clearly, and never rush your appointment.</p>
+                    </div>
+                    <div class="reveal rounded-2xl bg-cream-white p-7 border border-gold-champagne/80 shadow-soft hover:border-gold transition-all duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-gold-tint text-gold flex items-center justify-center mb-5"><i data-lucide="scan-line" class="w-6 h-6"></i></div>
+                        <h3 class="font-serif text-xl font-semibold text-espresso mb-2.5">Modern Digital Equipment</h3>
+                        <p class="text-sm text-espresso-taupe leading-relaxed">Digital X-rays and precision tools for faster, more accurate, and comfortable treatments.</p>
+                    </div>
+                    <div class="reveal rounded-2xl bg-cream-white p-7 border border-gold-champagne/80 shadow-soft hover:border-gold transition-all duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-gold-tint text-gold flex items-center justify-center mb-5"><i data-lucide="file-check-2" class="w-6 h-6"></i></div>
+                        <h3 class="font-serif text-xl font-semibold text-espresso mb-2.5">Transparent Treatment Plans</h3>
+                        <p class="text-sm text-espresso-taupe leading-relaxed">Honest advice with clear, upfront cost estimates before any procedure begins.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="treatments" class="py-16 lg:py-24 bg-cream">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Curated Treatments</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso mt-2.5 mb-4">Thoughtful Care for Every Smile</h2>
+                    <p class="text-espresso-taupe text-sm sm:text-base">Select any treatment below to pre-fill your appointment request instantly.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <button type="button" onclick="selectTreatment('Painless Root Canal')" class="reveal text-left group rounded-2xl bg-cream-white p-7 border border-gold-champagne/80 hover:border-gold shadow-soft transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-gold-tint text-gold flex items-center justify-center mb-5 group-hover:bg-gold group-hover:text-cream-white transition-colors"><i data-lucide="shield-plus" class="w-5 h-5"></i></div>
+                            <h3 class="font-serif text-xl font-semibold text-espresso mb-2">Painless Root Canal</h3>
+                            <p class="text-sm text-espresso-taupe leading-relaxed mb-5">Gentle, single-sitting endodontic care using modern rotary precision to save your natural tooth comfortably.</p>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-gold group-hover:gap-2.5 transition-all">Book this <span>&rarr;</span></span>
+                    </button>
+                    <button type="button" onclick="selectTreatment('Smile Design & Veneers')" class="reveal text-left group rounded-2xl bg-cream-white p-7 border border-gold-champagne/80 hover:border-gold shadow-soft transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-gold-tint text-gold flex items-center justify-center mb-5 group-hover:bg-gold group-hover:text-cream-white transition-colors"><i data-lucide="sparkles" class="w-5 h-5"></i></div>
+                            <h3 class="font-serif text-xl font-semibold text-espresso mb-2">Smile Design & Veneers</h3>
+                            <p class="text-sm text-espresso-taupe leading-relaxed mb-5">Custom ceramic veneers and aesthetic smile makeovers tailored to complement your natural features.</p>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-gold group-hover:gap-2.5 transition-all">Book this <span>&rarr;</span></span>
+                    </button>
+                    <button type="button" onclick="selectTreatment('Clear Aligners')" class="reveal text-left group rounded-2xl bg-cream-white p-7 border border-gold-champagne/80 hover:border-gold shadow-soft transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-gold-tint text-gold flex items-center justify-center mb-5 group-hover:bg-gold group-hover:text-cream-white transition-colors"><i data-lucide="smile" class="w-5 h-5"></i></div>
+                            <h3 class="font-serif text-xl font-semibold text-espresso mb-2">Clear Aligners</h3>
+                            <p class="text-sm text-espresso-taupe leading-relaxed mb-5">Discreet, removable invisible aligners that gently straighten your teeth without metal brackets.</p>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-gold group-hover:gap-2.5 transition-all">Book this <span>&rarr;</span></span>
+                    </button>
+                    <button type="button" onclick="selectTreatment('Dental Implants')" class="reveal text-left group rounded-2xl bg-cream-white p-7 border border-gold-champagne/80 hover:border-gold shadow-soft transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-gold-tint text-gold flex items-center justify-center mb-5 group-hover:bg-gold group-hover:text-cream-white transition-colors"><i data-lucide="layers" class="w-5 h-5"></i></div>
+                            <h3 class="font-serif text-xl font-semibold text-espresso mb-2">Dental Implants</h3>
+                            <p class="text-sm text-espresso-taupe leading-relaxed mb-5">Long-lasting, natural-looking tooth replacements designed to restore effortless chewing and confidence.</p>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-gold group-hover:gap-2.5 transition-all">Book this <span>&rarr;</span></span>
+                    </button>
+                    <button type="button" onclick="selectTreatment('Teeth Whitening')" class="reveal text-left group rounded-2xl bg-cream-white p-7 border border-gold-champagne/80 hover:border-gold shadow-soft transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-gold-tint text-gold flex items-center justify-center mb-5 group-hover:bg-gold group-hover:text-cream-white transition-colors"><i data-lucide="sun" class="w-5 h-5"></i></div>
+                            <h3 class="font-serif text-xl font-semibold text-espresso mb-2">Teeth Whitening</h3>
+                            <p class="text-sm text-espresso-taupe leading-relaxed mb-5">Safe, enamel-friendly in-clinic brightening for a noticeably fresher, radiant smile in one visit.</p>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-gold group-hover:gap-2.5 transition-all">Book this <span>&rarr;</span></span>
+                    </button>
+                    <button type="button" onclick="selectTreatment('General & Kids Care')" class="reveal text-left group rounded-2xl bg-cream-white p-7 border border-gold-champagne/80 hover:border-gold shadow-soft transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-gold-tint text-gold flex items-center justify-center mb-5 group-hover:bg-gold group-hover:text-cream-white transition-colors"><i data-lucide="users" class="w-5 h-5"></i></div>
+                            <h3 class="font-serif text-xl font-semibold text-espresso mb-2">General & Kids Care</h3>
+                            <p class="text-sm text-espresso-taupe leading-relaxed mb-5">Routine checkups, painless ultrasonic scaling, and warm, anxiety-free pediatric care for children.</p>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-gold group-hover:gap-2.5 transition-all">Book this <span>&rarr;</span></span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 lg:py-20 bg-cream-ivory/70 border-y border-gold-champagne/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Your First Visit</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso mt-2.5">A Calm, Effortless 3-Step Journey</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
+                    <div class="reveal rounded-2xl bg-cream-white p-7 border border-gold-champagne/80 shadow-soft">
+                        <span class="font-serif text-4xl font-semibold text-gold/80 block mb-3">01.</span>
+                        <h3 class="font-serif text-xl font-semibold text-espresso mb-2">Quick Booking</h3>
+                        <p class="text-sm text-espresso-taupe leading-relaxed">Pick your preferred treatment and time slot online or via WhatsApp in under a minute.</p>
+                    </div>
+                    <div class="reveal rounded-2xl bg-cream-white p-7 border border-gold-champagne/80 shadow-soft">
+                        <span class="font-serif text-4xl font-semibold text-gold/80 block mb-3">02.</span>
+                        <h3 class="font-serif text-xl font-semibold text-espresso mb-2">Relaxed Consultation</h3>
+                        <p class="text-sm text-espresso-taupe leading-relaxed">Settle into our clinic for a gentle digital checkup and an unhurried chat with the doctor.</p>
+                    </div>
+                    <div class="reveal rounded-2xl bg-cream-white p-7 border border-gold-champagne/80 shadow-soft">
+                        <span class="font-serif text-4xl font-semibold text-gold/80 block mb-3">03.</span>
+                        <h3 class="font-serif text-xl font-semibold text-espresso mb-2">Gentle Care Plan</h3>
+                        <p class="text-sm text-espresso-taupe leading-relaxed">Receive a clear, transparent treatment plan tailored to your comfort, timeline, and budget.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="reviews" class="py-16 lg:py-24 bg-cream">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Patient Stories</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso mt-2.5 mb-3">Words From Our Patients</h2>
+                    <p class="text-espresso-taupe text-sm sm:text-base">Warm experiences shared by patients who visited Eswari Multispeciality Dental Clinic.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="reveal rounded-2xl bg-cream-white p-7 border border-gold-champagne/80 shadow-soft flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-1 text-gold mb-4"><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i></div>
+                            <p class="text-sm text-espresso-taupe leading-relaxed italic mb-6">"The moment you walk in, it feels calm and reassuring. My root canal was completely painless and the doctor explained everything so patiently."</p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-gold-champagne/60">
+                            <div class="w-10 h-10 rounded-full bg-gold-tint text-gold font-serif font-bold text-sm flex items-center justify-center">PS</div>
+                            <div><p class="font-serif font-semibold text-espresso text-base leading-none">Priya S.</p><p class="text-xs text-espresso-taupe mt-1">Painless Root Canal</p></div>
+                        </div>
+                    </div>
+                    <div class="reveal rounded-2xl bg-cream-white p-7 border border-gold-champagne/80 shadow-soft flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-1 text-gold mb-4"><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i></div>
+                            <p class="text-sm text-espresso-taupe leading-relaxed italic mb-6">"Very clean, spotless clinic with modern equipment. I went for scaling and teeth whitening—zero sensitivity and transparent care."</p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-gold-champagne/60">
+                            <div class="w-10 h-10 rounded-full bg-gold-tint text-gold font-serif font-bold text-sm flex items-center justify-center">KR</div>
+                            <div><p class="font-serif font-semibold text-espresso text-base leading-none">Karthik R.</p><p class="text-xs text-espresso-taupe mt-1">Teeth Whitening</p></div>
+                        </div>
+                    </div>
+                    <div class="reveal rounded-2xl bg-cream-white p-7 border border-gold-champagne/80 shadow-soft flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-1 text-gold mb-4"><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i></div>
+                            <p class="text-sm text-espresso-taupe leading-relaxed italic mb-6">"Eswari Dental made my dental visit stress-free. Calm atmosphere, minimal wait time, and such a gentle hand."</p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-gold-champagne/60">
+                            <div class="w-10 h-10 rounded-full bg-gold-tint text-gold font-serif font-bold text-sm flex items-center justify-center">AM</div>
+                            <div><p class="font-serif font-semibold text-espresso text-base leading-none">Ananya M.</p><p class="text-xs text-espresso-taupe mt-1">Smile Consultation</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="visit" class="py-16 lg:py-24 bg-cream-ivory/70 border-t border-gold-champagne/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Visit Us & Book</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso mt-2.5 mb-3">Reserve Your Appointment</h2>
+                    <p class="text-espresso-taupe text-sm sm:text-base">Book online in seconds and confirm directly on WhatsApp for instant scheduling.</p>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                    <div class="reveal lg:col-span-5 rounded-3xl bg-cream-ivory border border-gold-champagne p-7 sm:p-9 flex flex-col justify-between shadow-soft">
+                        <div>
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cream-white border border-gold-champagne text-gold text-xs font-semibold mb-6"><i data-lucide="door-open" class="w-3.5 h-3.5"></i> Walk-ins Welcome</div>
+                            <h3 class="font-serif text-2xl font-semibold text-espresso mb-6">Eswari Dental Clinic</h3>
+                            <div class="space-y-5 text-sm">
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-9 h-9 rounded-xl bg-cream-white border border-gold-champagne text-gold flex items-center justify-center shrink-0"><i data-lucide="map-pin" class="w-4 h-4"></i></div>
+                                    <div><p class="font-semibold text-espresso">Clinic Address</p><p class="text-espresso-taupe mt-0.5 leading-relaxed">Near New Bus Stand, Aruppukottai, TN</p></div>
+                                </div>
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-9 h-9 rounded-xl bg-cream-white border border-gold-champagne text-gold flex items-center justify-center shrink-0"><i data-lucide="clock" class="w-4 h-4"></i></div>
+                                    <div><p class="font-semibold text-espresso">Clinic Timings</p><p class="text-espresso-taupe mt-0.5">Mon - Sat: XX:XX AM – XX:XX PM | Sun: XX</p></div>
+                                </div>
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-9 h-9 rounded-xl bg-cream-white border border-gold-champagne text-gold flex items-center justify-center shrink-0"><i data-lucide="phone" class="w-4 h-4"></i></div>
+                                    <div><p class="font-semibold text-espresso">Direct Desk</p><p class="text-espresso-taupe mt-0.5">+91 XXXXX XXXXX</p></div>
+                                </div>
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-9 h-9 rounded-xl bg-cream-white border border-gold-champagne text-gold flex items-center justify-center shrink-0"><i data-lucide="mail" class="w-4 h-4"></i></div>
+                                    <div><p class="font-semibold text-espresso">Email</p><p class="text-espresso-taupe mt-0.5">xxx@eswaridental.xxx</p></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 mt-8 pt-6 border-t border-gold-champagne/80">
+                            <button type="button" onclick="showPreviewToast('Direct Call (+91 XXXXX XXXXX) unlocks in final build.')" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-cream-white hover:bg-gold hover:text-cream-white text-espresso border border-gold-champagne font-semibold text-sm transition-colors"><i data-lucide="phone-call" class="w-4 h-4"></i> Call Now</button>
+                            <button type="button" onclick="showPreviewToast('Direct WhatsApp (+91 XXXXX XXXXX) unlocks in final build.')" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gold hover:bg-gold-dark text-cream-white font-semibold text-sm transition-colors"><i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp</button>
+                        </div>
+                    </div>
+                    <div class="reveal lg:col-span-7 rounded-3xl bg-cream-white border border-gold-champagne p-7 sm:p-9 shadow-soft">
+                        <div id="form-error" class="hidden mb-5 rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700 flex items-center gap-2.5"><i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i><span id="form-error-text">Please fill in all required fields.</span></div>
+                        <form id="booking-form" class="space-y-5" novalidate>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div><label for="patient-name" class="block text-xs font-semibold uppercase tracking-wider text-espresso-taupe mb-2">Full Name <span class="text-gold">*</span></label><input type="text" id="patient-name" required placeholder="e.g., Meenakshi Sundaram" class="w-full rounded-xl border border-gold-champagne bg-cream/40 px-4 py-3 text-sm text-espresso placeholder:text-espresso-taupe/50 focus:border-gold focus:bg-cream-white focus:ring-2 focus:ring-gold/15 outline-none transition-all"></div>
+                                <div><label for="patient-phone" class="block text-xs font-semibold uppercase tracking-wider text-espresso-taupe mb-2">Phone Number <span class="text-gold">*</span></label><div class="flex"><span class="inline-flex items-center px-3.5 rounded-l-xl border border-r-0 border-gold-champagne bg-cream-ivory text-espresso-taupe text-sm font-semibold">+91</span><input type="tel" id="patient-phone" required maxlength="10" placeholder="XXXXX XXXXX" class="w-full rounded-r-xl border border-gold-champagne bg-cream/40 px-4 py-3 text-sm text-espresso placeholder:text-espresso-taupe/50 focus:border-gold focus:bg-cream-white focus:ring-2 focus:ring-gold/15 outline-none transition-all"></div></div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                                <div><label for="treatment-select" class="block text-xs font-semibold uppercase tracking-wider text-espresso-taupe mb-2">Select Treatment <span class="text-gold">*</span></label><select id="treatment-select" required class="w-full rounded-xl border border-gold-champagne bg-cream/40 px-3.5 py-3 text-sm text-espresso focus:border-gold focus:bg-cream-white focus:ring-2 focus:ring-gold/15 outline-none transition-all"><option value="General Consultation">General Consultation</option><option value="Painless Root Canal">Painless Root Canal</option><option value="Smile Design & Veneers">Smile Design & Veneers</option><option value="Clear Aligners">Clear Aligners</option><option value="Dental Implants">Dental Implants</option><option value="Teeth Whitening">Teeth Whitening</option><option value="General & Kids Care">General & Kids Care</option></select></div>
+                                <div><label for="preferred-date" class="block text-xs font-semibold uppercase tracking-wider text-espresso-taupe mb-2">Preferred Date <span class="text-gold">*</span></label><input type="date" id="preferred-date" required class="w-full rounded-xl border border-gold-champagne bg-cream/40 px-3.5 py-3 text-sm text-espresso focus:border-gold focus:bg-cream-white focus:ring-2 focus:ring-gold/15 outline-none transition-all"></div>
+                                <div><label for="time-slot" class="block text-xs font-semibold uppercase tracking-wider text-espresso-taupe mb-2">Time Slot <span class="text-gold">*</span></label><select id="time-slot" required class="w-full rounded-xl border border-gold-champagne bg-cream/40 px-3.5 py-3 text-sm text-espresso focus:border-gold focus:bg-cream-white focus:ring-2 focus:ring-gold/15 outline-none transition-all"><option value="Morning (XX:XX AM - XX:XX PM)">Morning</option><option value="Afternoon (XX:XX PM - XX:XX PM)">Afternoon</option><option value="Evening (XX:XX PM - XX:XX PM)">Evening</option></select></div>
+                            </div>
+                            <div><label for="patient-note" class="block text-xs font-semibold uppercase tracking-wider text-espresso-taupe mb-2">Optional Note</label><textarea id="patient-note" rows="2" placeholder="Any tooth sensitivity, concern, or preferred callback time..." class="w-full rounded-xl border border-gold-champagne bg-cream/40 px-4 py-3 text-sm text-espresso placeholder:text-espresso-taupe/50 focus:border-gold focus:bg-cream-white focus:ring-2 focus:ring-gold/15 outline-none transition-all resize-none"></textarea></div>
+                            <button type="submit" class="w-full py-3.5 px-6 rounded-full bg-gold hover:bg-gold-dark text-cream-white font-semibold text-sm sm:text-base shadow-gold-glow transition-all duration-200 hover:-translate-y-0.5">Request Appointment</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-espresso-deep text-cream/85 pt-14 pb-10 border-t border-gold/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-cream/10">
+                <div>
+                    <div class="flex items-center gap-3 mb-4"><div class="w-10 h-10 rounded-full border border-gold flex items-center justify-center text-gold-light font-serif font-bold">ED</div><span class="font-serif text-xl font-semibold text-cream">Eswari Dental</span></div>
+                    <p class="text-sm text-cream/65 leading-relaxed max-w-xs">Aesthetic, calm, and gentle dental care crafted around your comfort in Aruppukottai.</p>
+                </div>
+                <div>
+                    <h4 class="font-serif text-base font-semibold text-gold-champagne mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5 text-sm text-cream/70">
+                        <li><a href="#experience" class="hover:text-gold-light transition-colors">The Experience</a></li>
+                        <li><a href="#treatments" class="hover:text-gold-light transition-colors">Curated Treatments</a></li>
+                        <li><a href="#reviews" class="hover:text-gold-light transition-colors">Patient Stories</a></li>
+                        <li><a href="#visit" class="hover:text-gold-light transition-colors">Visit Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-serif text-base font-semibold text-gold-champagne mb-4">Contact Preview</h4>
+                    <ul class="space-y-1.5 text-xs text-cream/70 mb-4">
+                        <li>Near New Bus Stand, Aruppukottai</li>
+                        <li>Mon - Sat: XX:XX AM – XX:XX PM | Sun: XX</li>
+                        <li>+91 XXXXX XXXXX &bull; xxx@eswaridental.xxx</li>
+                    </ul>
+                    <div class="flex items-center gap-3">
+                        <button type="button" onclick="showPreviewToast('Social links unlock in final build.')" class="w-10 h-10 rounded-full border border-cream/15 hover:border-gold-light hover:text-gold-light flex items-center justify-center transition-colors"><i data-lucide="instagram" class="w-4 h-4"></i></button>
+                        <button type="button" onclick="showPreviewToast('Social links unlock in final build.')" class="w-10 h-10 rounded-full border border-cream/15 hover:border-gold-light hover:text-gold-light flex items-center justify-center transition-colors"><i data-lucide="facebook" class="w-4 h-4"></i></button>
+                        <button type="button" onclick="showPreviewToast('WhatsApp integration unlocks in final build.')" class="w-10 h-10 rounded-full border border-cream/15 hover:border-gold-light hover:text-gold-light flex items-center justify-center transition-colors"><i data-lucide="message-circle" class="w-4 h-4"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cream/50">
+                <p>&copy; 2026 Eswari Multispeciality Dental Clinic. All rights reserved.</p>
+                <p class="text-gold-champagne/80 tracking-wide">Design Preview Demo &bull; Full Build Ready on Approval</p>
+            </div>
+        </div>
+    </footer>
+
+    <button type="button" onclick="showPreviewToast('Live WhatsApp chat (+91 XXXXX XXXXX) unlocks in final build.')" class="group fixed bottom-5 right-5 z-40 flex items-center gap-2.5 bg-espresso-deep hover:bg-gold text-cream-white border border-gold/50 px-4 py-3 rounded-full shadow-xl transition-all duration-300 hover:-translate-y-0.5">
+        <span class="hidden sm:inline text-xs font-semibold tracking-wide text-gold-champagne group-hover:text-cream-white transition-colors">Chat on WhatsApp</span>
+        <i data-lucide="message-circle" class="w-5 h-5 text-gold-light group-hover:text-cream-white transition-colors"></i>
+    </button>
+
+    <div id="confirmation-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-espresso-deep/70 backdrop-blur-sm">
+        <div class="bg-cream-white border border-gold-champagne rounded-3xl max-w-md w-full p-7 shadow-2xl relative">
+            <button type="button" onclick="closeModal()" class="absolute top-5 right-5 p-1.5 rounded-full text-espresso-taupe hover:bg-cream-ivory hover:text-espresso transition-colors"><i data-lucide="x" class="w-5 h-5"></i></button>
+            <div class="text-center mb-5">
+                <div class="w-14 h-14 rounded-full bg-gold-tint border border-gold-champagne text-gold flex items-center justify-center mx-auto mb-4"><i data-lucide="check" class="w-7 h-7"></i></div>
+                <h3 class="font-serif text-2xl font-semibold text-espresso">Appointment Requested</h3>
+                <p class="text-xs sm:text-sm text-espresso-taupe mt-1">Review your details below and tap to confirm on WhatsApp.</p>
+            </div>
+            <div id="modal-summary" class="rounded-2xl bg-cream border border-gold-champagne/70 p-4 space-y-2 text-sm text-espresso mb-6"></div>
+            <div class="flex flex-col gap-2.5">
+                <button id="modal-whatsapp-btn" type="button" onclick="showPreviewToast('Demo Mode: In the live site, this sends the booking directly to +91 XXXXX XXXXX on WhatsApp.')" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-gold hover:bg-gold-dark text-cream-white font-semibold text-sm shadow-gold-glow transition-colors"><i data-lucide="message-circle" class="w-4 h-4"></i> Confirm on WhatsApp (+91 XXXXX XXXXX)</button>
+                <button type="button" onclick="closeModal()" class="w-full px-5 py-2.5 rounded-full bg-cream-ivory hover:bg-gold-champagne/50 text-espresso font-semibold text-sm transition-colors">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        let toastTimer = null;
+        function showPreviewToast(message = 'Preview Mode: Inspect & Copy disabled.') {
+            const toast = document.getElementById('preview-toast');
+            document.getElementById('preview-toast-msg').textContent = message;
+            toast.classList.remove('hidden'); toast.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toast.classList.add('hidden'); toast.classList.remove('flex'); }, 2600);
+        }
+        document.addEventListener('contextmenu', (e) => { e.preventDefault(); showPreviewToast('Preview Mode: Inspect & Copy disabled.'); });
+        document.addEventListener('dragstart', (e) => { e.preventDefault(); });
+        document.addEventListener('keydown', (e) => {
+            const key = e.key.toLowerCase();
+            const isInput = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName);
+            if (e.key === 'F12' || ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i','j','c'].includes(key)) || (e.metaKey && e.altKey && ['i','j','c'].includes(key)) || ((e.ctrlKey || e.metaKey) && ['u','s'].includes(key)) || ((e.ctrlKey || e.metaKey) && key === 'c' && !isInput)) {
+                e.preventDefault(); showPreviewToast('Preview Mode: Inspect & Copy disabled.');
+            }
+        });
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn'), mobileMenu = document.getElementById('mobile-menu');
+        const menuIconOpen = document.getElementById('menu-icon-open'), menuIconClose = document.getElementById('menu-icon-close');
+        function toggleMobileMenu() { const isHidden = mobileMenu.classList.contains('hidden'); mobileMenu.classList.toggle('hidden'); menuIconOpen.classList.toggle('hidden', isHidden); menuIconClose.classList.toggle('hidden', !isHidden); }
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        document.querySelectorAll('.mobile-link').forEach(link => link.addEventListener('click', () => { if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu(); }));
+        const revealObserver = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); } }); }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+        const dateInput = document.getElementById('preferred-date'), today = new Date().toISOString().split('T')[0];
+        dateInput.min = today; dateInput.value = today;
+        function selectTreatment(treatmentName) {
+            const select = document.getElementById('treatment-select');
+            select.value = treatmentName; document.getElementById('visit').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            select.classList.add('ring-2', 'ring-gold', 'border-gold');
+            setTimeout(() => select.classList.remove('ring-2', 'ring-gold', 'border-gold'), 1500);
+        }
+        const bookingForm = document.getElementById('booking-form'), formError = document.getElementById('form-error'), formErrorText = document.getElementById('form-error-text'), modal = document.getElementById('confirmation-modal'), modalSummary = document.getElementById('modal-summary');
+        function escapeHtml(text) { const div = document.createElement('div'); div.textContent = text; return div.innerHTML; }
+        function closeModal() { modal.classList.add('hidden'); }
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+        bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('patient-name').value.trim(), phone = document.getElementById('patient-phone').value.replace(/\D/g, ''), treatment = document.getElementById('treatment-select').value, date = document.getElementById('preferred-date').value, slot = document.getElementById('time-slot').value, note = document.getElementById('patient-note').value.trim();
+            if (!name) { formErrorText.textContent = 'Please enter your full name.'; formError.classList.remove('hidden'); return; }
+            if (phone.length !== 10) { formErrorText.textContent = 'Please enter a valid 10-digit mobile number.'; formError.classList.remove('hidden'); return; }
+            if (!date) { formErrorText.textContent = 'Please select a preferred date.'; formError.classList.remove('hidden'); return; }
+            formError.classList.add('hidden');
+            const formattedDate = new Date(date + 'T00:00:00').toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+            modalSummary.innerHTML = `<div class="flex justify-between gap-2"><span class="text-espresso-taupe">Patient:</span><span class="font-semibold text-right">${escapeHtml(name)}</span></div><div class="flex justify-between gap-2"><span class="text-espresso-taupe">Phone:</span><span class="font-semibold text-right">+91 ${escapeHtml(phone)}</span></div><div class="flex justify-between gap-2"><span class="text-espresso-taupe">Treatment:</span><span class="font-semibold text-gold text-right">${escapeHtml(treatment)}</span></div><div class="flex justify-between gap-2"><span class="text-espresso-taupe">Date:</span><span class="font-semibold text-right">${formattedDate}</span></div><div class="flex justify-between gap-2"><span class="text-espresso-taupe">Slot:</span><span class="font-semibold text-right">${escapeHtml(slot)}</span></div><div class="pt-2 border-t border-gold-champagne/60 text-xs text-gold font-medium">Preview Mode: Sends to clinic WhatsApp (+91 XXXXX XXXXX) in final build.</div>${note ? `<div class="pt-2 border-t border-gold-champagne/60"><span class="text-xs text-espresso-taupe block">Note:</span><span class="text-xs font-medium">${escapeHtml(note)}</span></div>` : ''}`;
+            modal.classList.remove('hidden'); bookingForm.reset(); dateInput.value = today;
+        });
+    </script>
+</body>
+</html>
